@@ -86,7 +86,6 @@
       color: rgb(253, 164, 175);
     }
 
-    /* সঠিক ও ভুল অপশনের নিশ্চিত রঙ */
     .opt-btn.opt-correct {
       border-color: #10b981 !important;
       background-color: rgba(16, 185, 129, 0.22) !important;
@@ -108,7 +107,6 @@
       color: #fecdd3 !important;
     }
 
-    /* হিরাগানা চাওয়া কাঞ্জির নিচে লাল দাগ */
     .kanji-underline {
       text-decoration: underline;
       text-decoration-color: #e11d48;
@@ -123,7 +121,6 @@
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
-  <!-- Sticky Top Header + 10 Set Pills -->
   <header class="sticky top-0 z-40 glass-card border-b">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -131,8 +128,8 @@
           N5
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight">JLPT N5 অনলাইন মক টেস্ট হাব</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">
+          <h1 id="headerTitle" class="text-base sm:text-lg font-extrabold tracking-tight">JLPT N5 অনলাইন মক টেস্ট হাব</h1>
+          <p id="headerSubtitle" class="text-xs text-slate-500 dark:text-slate-400">
             ১০টি সেট (第1回–第10回) • প্রতি সেটে ৫৯ প্রশ্ন (৩৩ <span class="jp-text">もじ・ごい</span> + ২৬ <span class="jp-text">ぶんぽう</span>)
           </p>
         </div>
@@ -160,23 +157,20 @@
       </div>
     </div>
 
-    <!-- 10 Set Pills Navigation -->
     <nav id="setPillsNav" class="max-w-7xl mx-auto px-4 pb-3 flex items-center gap-1.5 overflow-x-auto" aria-label="১০টি মক টেস্ট সেট"></nav>
 
-    <!-- Progress Bar -->
     <div class="w-full h-1.5 bg-slate-200/80 dark:bg-slate-800">
       <div id="progressBar" class="h-full bg-gradient-to-r from-rose-600 to-indigo-600 transition-all duration-300" style="width: 0%;"></div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-    <!-- Bento Grid: 10 Shareable Set Links -->
-    <section class="glass-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+    <section id="bentoLinksSection" class="glass-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold">১০টি আলাদা শেয়ারযোগ্য সেট লিংক</h2>
+          <h2 class="text-sm sm:text-base font-extrabold">১০টি আলাদা শেয়ারযোগ্য সেট লিংক (একক মোড)</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            আপনার ওয়েবসাইটে প্রকাশের জন্য প্রতিটি সেটের আলাদা লিংক (<code class="px-1 rounded bg-slate-200/70 dark:bg-slate-800">?set=1#set-1</code> থেকে <code class="px-1 rounded bg-slate-200/70 dark:bg-slate-800">?set=10#set-10</code>) বা iframe কপি করুন।
+            এই লিংক কপি করে অন্য কোথাও পেস্ট করলে শুধু সেই মক টেস্টটিই খুলবে (<code class="px-1 rounded bg-slate-200/70 dark:bg-slate-800">?set=1&amp;solo=1#set-1</code>)।
           </p>
         </div>
         <span id="toastStatus" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 min-h-[1.25rem]"></span>
@@ -184,7 +178,6 @@
       <div id="bentoLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
     </section>
 
-    <!-- Active Set Control Panel & Navigator -->
     <section id="activeSetAnchor" class="glass-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
@@ -198,7 +191,6 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Section Tabs -->
           <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
             <button type="button" data-section="all" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white">
               সব (৫৯)
@@ -211,7 +203,6 @@
             </button>
           </div>
 
-          <!-- Mode Buttons -->
           <button id="modeInstantBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm">
             তাৎক্ষণিক ব্যাখ্যা
           </button>
@@ -221,7 +212,6 @@
         </div>
       </div>
 
-      <!-- Stats & Action Row -->
       <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
           <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800">
@@ -257,7 +247,6 @@
         </div>
       </div>
 
-      <!-- 59-Question Navigator Grid (V1-V33 + G1-G26) -->
       <div>
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
           <span>প্রশ্ন নেভিগেটর (V1–V33 ভোকাবুলারি, G1–G26 গ্রামার)</span>
@@ -267,7 +256,6 @@
       </div>
     </section>
 
-    <!-- Score Breakdown Banner -->
     <section id="resultBanner" class="hidden glass-card rounded-3xl p-5 border-2 border-indigo-500/40 shadow-md">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-2">
@@ -286,11 +274,9 @@
       </div>
     </section>
 
-    <!-- Questions List -->
     <section id="questionsContainer" class="space-y-4"></section>
   </main>
 
-  <!-- Link & Iframe Embed Modal -->
   <div id="embedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
     <div class="glass-card w-full max-w-2xl rounded-3xl p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -298,10 +284,10 @@
         <button id="closeEmbedModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">✕</button>
       </div>
       <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-        এই HTML ফাইলটি Netlify Drop, GitHub Pages বা আপনার ওয়েবসাইটের হোস্টিংয়ে আপলোড করে নিচের লিংক বা <code class="px-1 rounded bg-slate-200 dark:bg-slate-800">&lt;iframe&gt;</code> কোডটি ব্যবহার করুন।
+        এই লিংক বা <code class="px-1 rounded bg-slate-200 dark:bg-slate-800">&lt;iframe&gt;</code> ব্যবহার করলে অন্য কোনো মক টেস্ট দেখাবে না—শুধু নির্বাচিত সেটটিই চালু হবে।
       </p>
       <div class="space-y-1.5">
-        <label class="text-xs font-bold text-slate-500">সরাসরি শেয়ার লিংক</label>
+        <label class="text-xs font-bold text-slate-500">একক শেয়ার লিংক (solo=1)</label>
         <input id="modalDirectLink" type="text" readonly class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-3 py-2 text-xs font-mono" />
       </div>
       <div class="space-y-1.5">
@@ -323,6 +309,8 @@
   </div>
 
   <script>
+    const BASE_HUB_URL = 'https://maleksensei.netlify.app/';
+
     const VOCAB_ANSWER_KEYS = {
       1:  [3,2,1,4,4,1,2,4,2,3, 3,1,3,2,4,3,3,3, 4,3,2,1,2,2,1,4,3,2, 1,4,3,1,2],
       2:  [4,3,3,1,2,3,4,1,3,2, 2,1,2,2,1,1,4,1, 2,1,3,4,3,2,3,1,3,4, 4,1,4,2,4],
@@ -415,6 +403,11 @@
     ];
 
     const BN_ORDINALS = ['১ম', '২য়', '৩য়', '৪র্থ', '৫ম', '৬ষ্ঠ', '৭ম', '৮ম', '৯ম', '১০ম'];
+
+    function isSoloMode() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('solo') === '1' || params.get('mode') === 'solo';
+    }
 
     function escapeHtml(str) {
       return String(str)
@@ -515,6 +508,8 @@
       return 1;
     }
 
+    const SOLO_MODE = isSoloMode();
+
     let appState = {
       activeSet: parseInitialSetId(),
       section: 'all',
@@ -564,12 +559,16 @@
       }
     }
 
-    function getSetUrl(setId) {
-      const base = window.location.href.split('#')[0].split('?')[0];
-      if (base && base.startsWith('http')) {
-        return `${base}?set=${setId}#set-${setId}`;
+    function getBaseUrl() {
+      const current = window.location.href.split('#')[0].split('?')[0];
+      if (current && current.startsWith('http')) {
+        return current;
       }
-      return `https://your-site.netlify.app/?set=${setId}#set-${setId}`;
+      return BASE_HUB_URL;
+    }
+
+    function getSetUrl(setId) {
+      return `${getBaseUrl()}?set=${setId}&solo=1#set-${setId}`;
     }
 
     function getIframeCode(setId) {
@@ -579,6 +578,7 @@
 
     function showToast(msg) {
       const el = document.getElementById('toastStatus');
+      if (!el) return;
       el.textContent = msg;
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => { el.textContent = ''; }, 2600);
@@ -614,6 +614,23 @@
       document.getElementById('themeIcon').textContent = appState.darkMode ? '☀️' : '🌙';
     }
 
+    function applySoloLayout() {
+      const nav = document.getElementById('setPillsNav');
+      const bento = document.getElementById('bentoLinksSection');
+      const set = SETS[appState.activeSet];
+
+      if (SOLO_MODE) {
+        nav.classList.add('hidden');
+        bento.classList.add('hidden');
+        document.getElementById('headerTitle').textContent = `JLPT N5 মক টেস্ট — ${set.jp} (${set.bn})`;
+        document.getElementById('headerSubtitle').textContent = 'একক সেট মোড • ৫৯ প্রশ্ন (৩৩ もじ・ごい + ২৬ ぶんぽう)';
+        document.title = `JLPT N5 ${set.jp} মক টেস্ট`;
+      } else {
+        nav.classList.remove('hidden');
+        bento.classList.remove('hidden');
+      }
+    }
+
     function evaluateSet(setId) {
       const set = SETS[setId];
       const st = appState.sets[setId];
@@ -639,6 +656,7 @@
     }
 
     function selectSet(setId, scrollToActive = false) {
+      if (SOLO_MODE) return;
       appState.activeSet = setId;
       appState.filter = 'all';
       document.getElementById('resultBanner').classList.add('hidden');
@@ -654,6 +672,7 @@
     }
 
     function renderSetPills() {
+      if (SOLO_MODE) return;
       const nav = document.getElementById('setPillsNav');
       nav.innerHTML = Object.values(SETS).map(set => {
         const active = set.id === appState.activeSet;
@@ -677,6 +696,7 @@
     }
 
     function renderBentoLinks() {
+      if (SOLO_MODE) return;
       const grid = document.getElementById('bentoLinksGrid');
       grid.innerHTML = Object.values(SETS).map(set => {
         const stats = evaluateSet(set.id);
@@ -697,7 +717,7 @@
               </span>
             </div>
             <div class="text-[11px] font-mono truncate text-slate-500 dark:text-slate-400">
-              ?set=${set.id}#set-${set.id}
+              ?set=${set.id}&amp;solo=1#set-${set.id}
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" data-open-set="${set.id}" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">
@@ -720,13 +740,13 @@
       grid.querySelectorAll('[data-copy-link]').forEach(b =>
         b.addEventListener('click', () => {
           const id = Number(b.dataset.copyLink);
-          copyTextFallback(getSetUrl(id), `第${id}回 লিংক কপি হয়েছে!`);
+          copyTextFallback(getSetUrl(id), `第${id}回 একক লিংক কপি হয়েছে!`);
         })
       );
       grid.querySelectorAll('[data-copy-iframe]').forEach(b =>
         b.addEventListener('click', () => {
           const id = Number(b.dataset.copyIframe);
-          copyTextFallback(getIframeCode(id), `第${id}回 iframe কোড কপি হয়েছে!`);
+          copyTextFallback(getIframeCode(id), `第${id}回 একক iframe কোড কপি হয়েছে!`);
         })
       );
     }
@@ -763,7 +783,9 @@
       const st = appState.sets[setId];
 
       document.getElementById('activeSetHeading').textContent = `${set.jp} (${set.bn}) — ৫৯ প্রশ্ন`;
-      document.getElementById('activeSetUrlBadge').textContent = `?set=${setId}#set-${setId}`;
+      document.getElementById('activeSetUrlBadge').textContent = SOLO_MODE
+        ? `?set=${setId}&solo=1#set-${setId}`
+        : `?set=${setId}#set-${setId}`;
       document.getElementById('timerDisplay').textContent = formatTime(st.remainingSeconds);
 
       const sectionQuestions = appState.section === 'all'
@@ -960,6 +982,7 @@
     }
 
     function renderAll() {
+      applySoloLayout();
       renderSetPills();
       renderBentoLinks();
       updateControlsUI();
@@ -1045,7 +1068,7 @@
     };
     document.getElementById('openEmbedModalBtn').addEventListener('click', () => {
       const id = appState.activeSet;
-      document.getElementById('modalTitle').textContent = `第${id}回 — লিংক ও Embed কোড`;
+      document.getElementById('modalTitle').textContent = `第${id}回 — একক লিংক ও Embed কোড`;
       document.getElementById('modalDirectLink').value = getSetUrl(id);
       document.getElementById('modalIframeCode').value = getIframeCode(id);
       document.getElementById('modalCopyFeedback').textContent = '';
@@ -1054,10 +1077,10 @@
     });
     document.getElementById('closeEmbedModalBtn').addEventListener('click', closeEmbedModal);
     document.getElementById('modalCopyLinkBtn').addEventListener('click', () => {
-      copyTextFallback(document.getElementById('modalDirectLink').value, 'সরাসরি লিংক কপি হয়েছে!');
+      copyTextFallback(document.getElementById('modalDirectLink').value, 'একক লিংক কপি হয়েছে!');
     });
     document.getElementById('modalCopyIframeBtn').addEventListener('click', () => {
-      copyTextFallback(document.getElementById('modalIframeCode').value, 'iframe কোড কপি হয়েছে!');
+      copyTextFallback(document.getElementById('modalIframeCode').value, 'একক iframe কোড কপি হয়েছে!');
     });
 
     setInterval(() => {
