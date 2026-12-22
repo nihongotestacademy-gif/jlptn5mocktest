@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLPT N5 অনলাইন মক টেস্ট হাব — 第1回 থেকে 第10回 (৫৯০ প্রশ্ন)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Bengali"', 'Inter', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(148, 163, 184, 0.28);
+      --surface-soft: rgba(248, 250, 252, 0.92);
+    }
+    .dark {
+      --glass-bg: rgba(15, 23, 42, 0.76);
+      --glass-border: rgba(71, 85, 105, 0.36);
+      --surface-soft: rgba(30, 41, 59, 0.88);
+    }
+    body {
+      font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(225, 29, 72, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(79, 70, 229, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 42%);
+    }
+    .jp-text {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nav-btn {
+      padding: 6px 0;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--surface-soft);
+      font-size: 11px;
+      font-weight: 700;
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgb(225, 29, 72);
+    }
+    .nav-btn.answered {
+      border-color: rgb(79, 70, 229);
+      background: rgba(79, 70, 229, 0.14);
+      color: rgb(67, 56, 202);
+    }
+    .dark .nav-btn.answered {
+      color: rgb(165, 180, 252);
+    }
+    .nav-btn.ok {
+      border-color: rgb(16, 185, 129);
+      background: rgba(16, 185, 129, 0.16);
+      color: rgb(4, 120, 87);
+    }
+    .dark .nav-btn.ok {
+      color: rgb(110, 231, 183);
+    }
+    .nav-btn.bad {
+      border-color: rgb(244, 63, 94);
+      background: rgba(244, 63, 94, 0.16);
+      color: rgb(190, 18, 60);
+    }
+    .dark .nav-btn.bad {
+      color: rgb(253, 164, 175);
+    }
+
+    /* সঠিক ও ভুল অপশনের নিশ্চিত রঙ */
+    .opt-btn.opt-correct {
+      border-color: #10b981 !important;
+      background-color: rgba(16, 185, 129, 0.22) !important;
+      color: #065f46 !important;
+      font-weight: 700 !important;
+    }
+    .dark .opt-btn.opt-correct {
+      background-color: rgba(16, 185, 129, 0.28) !important;
+      color: #a7f3d0 !important;
+    }
+    .opt-btn.opt-wrong {
+      border-color: #f43f5e !important;
+      background-color: rgba(244, 63, 94, 0.22) !important;
+      color: #9f1239 !important;
+      font-weight: 700 !important;
+    }
+    .dark .opt-btn.opt-wrong {
+      background-color: rgba(244, 63, 94, 0.28) !important;
+      color: #fecdd3 !important;
+    }
+
+    /* হিরাগানা চাওয়া কাঞ্জির নিচে লাল দাগ */
+    .kanji-underline {
+      text-decoration: underline;
+      text-decoration-color: #e11d48;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 5px;
+      color: #be123c;
+    }
+    .dark .kanji-underline {
+      text-decoration-color: #fb7185;
+      color: #fda4af;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+  <!-- Sticky Top Header + 10 Set Pills -->
+  <header class="sticky top-0 z-40 glass-card border-b">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-600 to-indigo-600 text-white flex items-center justify-center font-jp font-bold text-xl shadow-md">
+          N5
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight">JLPT N5 অনলাইন মক টেস্ট হাব</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            ১০টি সেট (第1回–第10回) • প্রতি সেটে ৫৯ প্রশ্ন (৩৩ <span class="jp-text">もじ・ごい</span> + ২৬ <span class="jp-text">ぶんぽう</span>)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+          <span aria-hidden="true">⏱️</span>
+          <span id="timerDisplay" class="tabular-nums">45:00</span>
+          <button id="toggleTimerBtn" type="button" class="ml-1 px-2 py-0.5 rounded-lg text-xs bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 hover:bg-slate-50">
+            বিরতি
+          </button>
+          <button id="resetTimerBtn" type="button" class="px-2 py-0.5 rounded-lg text-xs bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 hover:bg-slate-50">
+            রিসেট
+          </button>
+        </div>
+
+        <button id="openEmbedModalBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+          লিংক ও Embed
+        </button>
+
+        <button id="themeToggleBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="থিম পরিবর্তন">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 10 Set Pills Navigation -->
+    <nav id="setPillsNav" class="max-w-7xl mx-auto px-4 pb-3 flex items-center gap-1.5 overflow-x-auto" aria-label="১০টি মক টেস্ট সেট"></nav>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-200/80 dark:bg-slate-800">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-rose-600 to-indigo-600 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- Bento Grid: 10 Shareable Set Links -->
+    <section class="glass-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold">১০টি আলাদা শেয়ারযোগ্য সেট লিংক</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            আপনার ওয়েবসাইটে প্রকাশের জন্য প্রতিটি সেটের আলাদা লিংক (<code class="px-1 rounded bg-slate-200/70 dark:bg-slate-800">?set=1#set-1</code> থেকে <code class="px-1 rounded bg-slate-200/70 dark:bg-slate-800">?set=10#set-10</code>) বা iframe কপি করুন।
+          </p>
+        </div>
+        <span id="toastStatus" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 min-h-[1.25rem]"></span>
+      </div>
+      <div id="bentoLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+    </section>
+
+    <!-- Active Set Control Panel & Navigator -->
+    <section id="activeSetAnchor" class="glass-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="activeSetHeading" class="text-lg sm:text-xl font-extrabold">第1回 (১ম সেট)</h2>
+            <span id="activeSetUrlBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono"></span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            উত্তর নির্বাচন করলে স্বয়ংক্রিয়ভাবে ব্রাউজারে সংরক্ষিত হয়।
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Section Tabs -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button type="button" data-section="all" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white">
+              সব (৫৯)
+            </button>
+            <button type="button" data-section="vocab" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300">
+              <span class="jp-text">もじ・ごい</span> (৩৩)
+            </button>
+            <button type="button" data-section="grammar" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300">
+              <span class="jp-text">ぶんぽう</span> (২৬)
+            </button>
+          </div>
+
+          <!-- Mode Buttons -->
+          <button id="modeInstantBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm">
+            তাৎক্ষণিক ব্যাখ্যা
+          </button>
+          <button id="modeExamBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            পরীক্ষা মোড
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats & Action Row -->
+      <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+          <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+            উত্তর: <strong id="statAnswered">0</strong> / <span id="statTotal">59</span>
+          </span>
+          <span class="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+            সঠিক: <strong id="statCorrect">0</strong>
+          </span>
+          <span class="px-3 py-1 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300">
+            ভুল: <strong id="statWrong">0</strong>
+          </span>
+          <span class="px-3 py-1 rounded-xl bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+            মোট: <strong>৫৯</strong> (৩৩ + ২৬)
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="all" class="flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+            সব
+          </button>
+          <button type="button" data-filter="wrong" class="flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">
+            শুধু ভুল
+          </button>
+          <button type="button" data-filter="unanswered" class="flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">
+            উত্তরবিহীন
+          </button>
+          <button id="submitSetBtn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
+            জমা দিন ও স্কোর দেখুন
+          </button>
+          <button id="resetSetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+            সেট রিসেট
+          </button>
+        </div>
+      </div>
+
+      <!-- 59-Question Navigator Grid (V1-V33 + G1-G26) -->
+      <div>
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+          <span>প্রশ্ন নেভিগেটর (V1–V33 ভোকাবুলারি, G1–G26 গ্রামার)</span>
+          <span id="savedIndicator" class="text-emerald-600 dark:text-emerald-400 font-semibold hidden">✓ সংরক্ষিত</span>
+        </div>
+        <div id="navigatorGrid" class="grid grid-cols-7 sm:grid-cols-12 md:grid-cols-15 lg:grid-cols-20 gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Score Breakdown Banner -->
+    <section id="resultBanner" class="hidden glass-card rounded-3xl p-5 border-2 border-indigo-500/40 shadow-md">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-2">
+          <h3 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-300">মক টেস্ট ফলাফল ও সেকশন ব্রেকডাউন</h3>
+          <p id="resultMainText" class="text-sm font-semibold"></p>
+          <div id="resultPills" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="filterWrongAfterSubmitBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white">
+            ভুল প্রশ্নগুলো দেখুন
+          </button>
+          <button id="hideResultBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+            বন্ধ করুন
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions List -->
+    <section id="questionsContainer" class="space-y-4"></section>
+  </main>
+
+  <!-- Link & Iframe Embed Modal -->
+  <div id="embedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-2xl rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-extrabold">ওয়েবসাইটে প্রকাশের লিংক ও Embed</h3>
+        <button id="closeEmbedModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+        এই HTML ফাইলটি Netlify Drop, GitHub Pages বা আপনার ওয়েবসাইটের হোস্টিংয়ে আপলোড করে নিচের লিংক বা <code class="px-1 rounded bg-slate-200 dark:bg-slate-800">&lt;iframe&gt;</code> কোডটি ব্যবহার করুন।
+      </p>
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-slate-500">সরাসরি শেয়ার লিংক</label>
+        <input id="modalDirectLink" type="text" readonly class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-3 py-2 text-xs font-mono" />
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-slate-500">HTML Embed (iframe)</label>
+        <textarea id="modalIframeCode" rows="3" readonly class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 p-3 text-xs font-mono"></textarea>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <span id="modalCopyFeedback" class="text-xs font-bold text-emerald-600 dark:text-emerald-400"></span>
+        <div class="flex gap-2">
+          <button id="modalCopyLinkBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
+            লিংক কপি
+          </button>
+          <button id="modalCopyIframeBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white">
+            iframe কপি
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VOCAB_ANSWER_KEYS = {
+      1:  [3,2,1,4,4,1,2,4,2,3, 3,1,3,2,4,3,3,3, 4,3,2,1,2,2,1,4,3,2, 1,4,3,1,2],
+      2:  [4,3,3,1,2,3,4,1,3,2, 2,1,2,2,1,1,4,1, 2,1,3,4,3,2,3,1,3,4, 4,1,4,2,4],
+      3:  [2,1,1,3,3,1,3,4,2,3, 2,2,3,1,1,4,2,4, 2,2,4,2,4,1,3,1,3,1, 2,2,4,3,3],
+      4:  [2,3,1,4,1,3,4,2,3,4, 1,3,2,1,2,3,2,4, 4,4,1,3,2,3,2,2,3,1, 2,1,1,2,2],
+      5:  [2,2,4,3,4,3,1,3,3,4, 3,2,3,1,4,4,4,2, 1,1,2,3,3,4,4,3,2,4, 2,3,1,4,2],
+      6:  [4,4,1,3,1,1,3,3,2,2, 1,3,3,1,3,1,2,3, 1,2,3,1,4,4,3,1,2,3, 1,1,3,2,4],
+      7:  [3,4,4,2,3,1,3,4,1,4, 2,4,1,2,3,3,2,3, 3,2,2,4,2,2,2,1,1,2, 2,1,1,2,4],
+      8:  [1,4,3,1,3,1,1,2,1,1, 2,1,3,2,3,1,1,3, 2,4,2,1,3,4,3,4,2,2, 1,3,3,2,4],
+      9:  [1,1,3,4,3,3,1,1,2,1, 2,1,4,3,2,1,1,4, 1,1,3,1,1,2,4,3,4,3, 4,1,2,2,1],
+      10: [3,1,3,4,1,4,2,3,3,4, 4,3,2,2,2,1,4,1, 2,3,2,4,1,4,4,3,3,1, 2,1,2,1,4]
+    };
+
+    const GRAMMAR_ANSWER_KEYS = {
+      1:  [3,2,3,1,4,2,2,2,2,4, 2,4,1,4,4,1, 3,2,3,1,2, 1,2,1,4,2],
+      2:  [3,3,4,3,2,4,1,2,3,3, 2,1,2,4,4,4, 3,3,1,3,4, 2,3,3,4,3],
+      3:  [1,1,1,3,2,4,1,4,4,3, 3,2,1,1,4,1, 3,1,1,2,1, 2,2,3,4,2],
+      4:  [4,4,1,2,2,3,1,3,2,3, 4,4,1,3,1,1, 2,4,4,2,3, 4,4,1,3,3],
+      5:  [3,2,3,4,2,1,4,1,3,3, 3,1,4,3,1,4, 1,2,1,3,1, 3,2,4,2,1],
+      6:  [3,1,3,2,4,2,3,4,3,4, 4,1,4,1,2,4, 1,3,3,3,2, 2,1,3,3,4],
+      7:  [3,1,4,4,2,4,1,4,1,3, 2,4,1,3,1,3, 4,1,1,2,1, 2,1,4,2,1],
+      8:  [3,2,2,1,2,4,1,4,3,2, 3,4,4,1,2,3, 2,4,2,3,1, 2,4,1,4,3],
+      9:  [1,3,4,3,2,3,4,1,4,3, 1,3,3,4,3,4, 2,1,2,4,3, 3,1,3,4,1],
+      10: [1,2,2,2,3,4,3,2,4,2, 3,2,1,4,4,1, 1,4,1,4,3, 3,4,1,1,3]
+    };
+
+    const VOCAB_TEMPLATES = [
+      { prompt: 'たんじょうびはにがつ 十日 です。', targetKanji: '十日', options: ['とうか', 'とうおか', 'とおか', 'とおうか'], reading: 'とおか', exp: 'মাসের ১০ তারিখকে 「とおか」 বলা হয়। ২, ১০ ও ২০ তারিখের বিশেষ উচ্চারণ মনে রাখুন।' },
+      { prompt: 'ゆうびんきょくの 右 に としょかんがあります。', targetKanji: '右', options: ['ひだり', 'みぎ', 'まえ', 'うしろ'], reading: 'みぎ', exp: '右-এর কুন্‌ইয়োমি পাঠ 「みぎ」 (ডান দিক)।' },
+      { prompt: 'もういちど 話 してください。', targetKanji: '話', options: ['はなして', 'きいて', 'かして', 'おして'], reading: 'はなして', exp: '話す (কথা বলা)-এর তে-ফর্ম হলো 「はなして」।' },
+      { prompt: 'つくえの 中 に ほんが あります。', targetKanji: '中', options: ['うえ', 'した', 'そと', 'なか'], reading: 'なか', exp: '中 মানে ভেতর বা মাঝে, যার হিরাগানা পাঠ 「なか」।' },
+      { prompt: 'わたしのかさは 長 いです。', targetKanji: '長', options: ['ほそい', 'みじかい', 'ふとい', 'ながい'], reading: 'ながい', exp: '長い মানে লম্বা (「ながい」)।' },
+      { prompt: 'このハンカチは 八百円 です。', targetKanji: '八百円', options: ['はっぴゃくえん', 'はちぴゃくえん', 'はちびゃくえん', 'はっびゃくえん'], reading: 'はっぴゃくえん', exp: '৮০০-এর উচ্চারণে ধ্বনি পরিবর্তিত হয়ে 「はっぴゃく」 হয়।' },
+      { prompt: 'うちに おおきな きが 一本 あります。', targetKanji: '一本', options: ['いちぽん', 'いっぽん', 'いちぼん', 'いっぽん'], reading: 'いっぽん', exp: 'লম্বা/সিলিন্ডারাকার বস্তু গোনার সময় ১ = 「いっぽん」।' },
+      { prompt: 'この 大学 はゆうめいです。', targetKanji: '大学', options: ['だいかく', 'たいかく', 'たいがく', 'だいがく'], reading: 'だいがく', exp: '大学-এর সঠিক পাঠ 「だいがく」 (বিশ্ববিদ্যালয়)।' },
+      { prompt: 'このテレビは 新 しいです。', targetKanji: '新', options: ['たのしい', 'あたらしい', 'うつくしい', 'むずかしい'], reading: 'あたらしい', exp: '新しい মানে নতুন (「あたらしい」)।' },
+      { prompt: 'やまの 西 はくもっています。', targetKanji: '西', options: ['ひがし', 'きた', 'にし', 'みなみ'], reading: 'にし', exp: '西 মানে পশ্চিম দিক (「にし」)।' },
+      { prompt: 'くにのにゅーすをみました。', options: ['ニューヌ', 'ニコース', 'ニュース', 'ニコーヌ'], reading: 'ニュース', exp: 'বিদেশি শব্দ news-এর সঠিক কাতাকানা রূপ 「ニュース」।' },
+      { prompt: 'けさはなを かいました。', options: ['買いました', '買いました (২)', '貴いました', '買いました (৪)'], reading: '買いました', exp: 'কেনা অর্থে সঠিক কাঞ্জি 「買う → 買いました」।' },
+      { prompt: 'あのみせは ひろいです。', options: ['宕い', '启', '店', '客い'], reading: '店', exp: 'দোকান বোঝাতে সঠিক কাঞ্জি 「店」।' },
+      { prompt: 'このノートはやすいです。', options: ['店', '安い', '容い', '店'], reading: '安い', exp: 'দামে কম বা সস্তা বোঝাতে 「安い」।' },
+      { prompt: 'ここに でんわをおきます。', options: ['雷話', '雷語', '電語', '電話'], reading: '電話', exp: 'টেলিফোন বোঝাতে সঠিক কাঞ্জি 「電話」।' },
+      { prompt: 'デパートで あにとあいます。', options: ['会います (১)', '今います', '会います', '会います (৪)'], reading: '会います', exp: 'কারও সাথে দেখা করা অর্থে 「会う → 会います」।' },
+      { prompt: 'ペンでさくぶんをかきます。', options: ['見きます', '聞きます', '書きます', '作文'], reading: '書きます', exp: 'লেখা অর্থে 「書く → 書きます」।' },
+      { prompt: 'おかねが すこししかありません。', options: ['小し', '不し', '少し', 'し'], reading: '少し', exp: 'অল্প বা সামান্য বোঝাতে 「少し」।' },
+      { prompt: 'この（　）で2かいへいきます。', options: ['テレビ', 'スポーツ', 'ストーブ', 'エレベーター'], reading: 'エレベーター', exp: '২য় তলায় যাওয়ার জন্য 「エレベーター」 (লিফট) উপযুক্ত।' },
+      { prompt: 'でかけるまえに ぼうしを（　）。', options: ['きます (১)', 'きます (২)', 'かぶります', 'つけます'], reading: 'かぶります', exp: 'মাথায় টুপি পরার ক্রিয়া 「かぶります」।' },
+      { prompt: 'へやのドアが（　）います。', options: ['しまって', 'つくって', 'かかって', 'はいって'], reading: 'しまって', exp: 'দরজা বন্ধ অবস্থায় আছে বোঝাতে 「しまっています」।' },
+      { prompt: '（　）からまどをあけてください。', options: ['あつい', 'つめたい', 'うすい', 'うるさい'], reading: 'あつい', exp: 'গরম লাগছে তাই জানালা খুলতে বলা হচ্ছে (「あつい」)।' },
+      { prompt: 'いぬを 2（　）かっています。', options: ['だい', 'ひき', 'まい', 'ほん'], reading: 'ひき', exp: 'ছোট প্রাণী বা কুকুর গোনার কাউন্টার 「ひき」।' },
+      { prompt: 'トニーさんは しろい（　）をきました。', options: ['スカート', 'うわぎ', 'ズボン', 'くつした'], reading: 'うわぎ', exp: 'উপরের পোশাক বা জ্যাকেট বোঝাতে 「うわぎ」।' },
+      { prompt: 'あには（　）がっこうへいきました。', options: ['のって', 'はしって', 'まって', 'ちず'], reading: 'のって', exp: 'যানবাহনে চড়ে যাওয়া অর্থে 「のって」।' },
+      { prompt: '（　）をみたから えきまでのみちがわかります。', options: ['じしょ', 'きっぷ', 'みっつ', 'ちず'], reading: 'ちず', exp: 'রাস্তা বোঝার জন্য মানচিত্র (「ちず」) দেখা হয়।' },
+      { prompt: 'にもつを（　）もっています。', options: ['むっつ', 'よっつ', 'みっつ', 'やっつ'], reading: 'みっつ', exp: 'সাধারণ জিনিস গোনার কাউন্টার অনুযায়ী ৩টি = 「みっつ」।' },
+      { prompt: 'えきの（　）にデパートがあります。', options: ['まえ', 'よこ', 'そば', 'となり'], reading: 'よこ', exp: 'পাশে বা পাশাপাশি বোঝাতে 「よこ」।' },
+      { prompt: 'コーヒーはあまり あつくありません。', options: ['コーヒーは ぬるいです。', 'コーヒーはつめたいです。', 'コーヒーはあまいです。', 'コーヒーはすくないです。'], reading: 'ぬるい', exp: 'খুব গরম নয় মানে কুসুম গরম (「ぬるい」)।' },
+      { prompt: 'ここでふくをうっています。', options: ['ここで きってをうっています。', 'ここで、おさらをうっています。', 'ここでテーブルをうっています。', 'ここで コートをうっています。'], reading: 'コート', exp: 'コート এক ধরনের পোশাক (ふく), তাই সবচেয়ে কাছাকাছি।' },
+      { prompt: 'アパートのへやはせまいです。', options: ['アパートのへやはくらいです。', 'アパートのへやは あかるいです。', 'アパートのへやはちいさいです。', 'アパートのへやは おおきいです。'], reading: 'ちいさい', exp: 'সরু/ছোট জায়গার কাছাকাছি অর্থ 「ちいさい」।' },
+      { prompt: 'ここはきょうしつです。', options: ['ここでべんきょうします。', 'ここで さんぽします。', 'ここでけっこんします。', 'ここで まがります。'], reading: 'べんきょうします', exp: 'শ্রেণিকক্ষে পড়াশোনা করা হয়।' },
+      { prompt: 'いちどだけ がいこくをりょこうしました。', options: ['がいこくへ いちにちだけ いきました', 'がいこくへ いっかいだけ いきました', 'がいこくへ ひとつきだけ いきました', 'がいこくへ ひとりだけ いきました'], reading: 'いっかいだけ', exp: 'একবার = 「いっかい」।' }
+    ];
+
+    const GRAMMAR_TEMPLATES = [
+      { prompt: '父は ゆうがた いえ（　）出ます。', options: ['へ', 'に', 'を', 'が'], reading: 'を', exp: 'কোনো স্থান থেকে বের হওয়া বা ছাড়ার ক্ষেত্রে 「を」 বসে।', passage: '' },
+      { prompt: 'にくを ナイフ（　）きりました。', options: ['が', 'で', 'と', 'に'], reading: 'で', exp: 'যন্ত্র বা মাধ্যম বোঝাতে 「で」 বসে।', passage: '' },
+      { prompt: 'わたしは きのう 15さい（　）なりました。', options: ['が', 'を', 'に', 'で'], reading: 'に', exp: 'পরিবর্তিত অবস্থা বা বয়সে পৌঁছানো বোঝাতে 「〜になる」।', passage: '' },
+      { prompt: 'A「あのこえ（　）きれいな人はだれですか。」', options: ['が', 'に', 'は', 'を'], reading: 'が', exp: 'যে বৈশিষ্ট্য বা অংশে গুণটি আছে তা নির্দেশ করতে 「が」।', passage: '' },
+      { prompt: 'B「パン（　）たまごを食べます。」', options: ['を', 'は', 'も', 'と'], reading: 'と', exp: 'দুটি নির্দিষ্ট জিনিস একসাথে যুক্ত করতে 「と」।', passage: '' },
+      { prompt: 'アメリカ（　）来ました。', options: ['や', 'から', 'ぐらい', 'など'], reading: 'から', exp: 'শুরুর স্থান বোঝাতে 「から」।', passage: '' },
+      { prompt: '学生のときの友だち（　）会います。', options: ['が', 'と', 'は', 'を'], reading: 'と', exp: 'কারও সাথে দেখা করার ক্ষেত্রে 「と」।', passage: '' },
+      { prompt: 'かばんの中に さいふや本（　）があります。', options: ['や', 'など', 'を', 'と'], reading: 'など', exp: 'উদাহরণ তালিকার শেষে “ইত্যাদি” বোঝাতে 「など」।', passage: '' },
+      { prompt: 'A「ペンをかしてくださいませんか。」B「いいですよ。どうぞ。」A「（　）。」', options: ['どういたしまして', 'どうもありがとうございます', 'こちらこそ', 'ごめんください'], reading: 'どうもありがとうございます', exp: 'সাহায্য বা ধার পাওয়ার পর ধন্যবাদ জানানো হয়।', passage: '' },
+      { prompt: 'テーブル（　）カップをおきました。', options: ['を', 'が', 'で', 'に'], reading: 'に', exp: 'নির্দিষ্ট স্থানে কিছু রাখার ক্ষেত্রে 「に」।', passage: '' },
+      { prompt: '一日中 休（　）はたらきましたから、つかれました。', options: ['んで', 'まないで', 'んだ', 'んだり'], reading: '休まないで', exp: '“বিরতি না নিয়ে” অর্থে 「休まないで」।', passage: '' },
+      { prompt: 'きょねんのふゆはあまり（　）。', options: ['さむくないです', 'さむいです', 'さむかったです', 'さむくなかったです'], reading: 'さむくなかったです', exp: 'গত বছরের (অতীতের) নেতিবাচক বাক্যে 「あまり + さむくなかったです」।', passage: '' },
+      { prompt: '花がたくさん（　）よ。', options: ['さいています', 'さきましょう', 'さきません', 'さきませんでした'], reading: 'さいています', exp: 'ফুল ফোটা অবস্থায় আছে বোঝাতে 「さいています」।', passage: '' },
+      { prompt: 'きのう（　）えを見ました。', options: ['ゆうめい', 'ゆうめいの', 'ゆうめいだ', 'ゆうめいな'], reading: 'ゆうめいな', exp: 'な-বিশেষণ দিয়ে বিশেষ্য বোঝাতে 「な」 বসে।', passage: '' },
+      { prompt: 'A「パーティーは（　）ですか。」B「あしたのよるです。」', options: ['どれぐらい', 'どこ', 'いくら', 'いつ'], reading: 'いつ', exp: 'উত্তর “আগামীকাল রাত”, তাই প্রশ্ন 「いつ」 (কখন)।', passage: '' },
+      { prompt: 'りょうりはいかがでしたか。—「とてもおいしかったです。（　）。」', options: ['ごちそうさまでした', 'おはようございます', 'ごめんなさい', 'おねがいしました'], reading: 'ごちそうさまでした', exp: 'খাওয়ার পর আপ্যায়নের জন্য 「ごちそうさまでした」 বলা হয়।', passage: '' },
+      { prompt: 'A「これ ＿ ＿ ★ ＿ かさですか。」B「はい、そうです。」', options: ['かさ', 'は', 'の', 'あなた'], reading: 'の', exp: 'মালিকানা বোঝাতে 「あなた の かさ」 হয়; ★ স্থানে 「の」 বসে।', passage: '' },
+      { prompt: '木田「ヨーさん、学校 ＿ ＿ ★ ＿ ですか。」', options: ['べんきょう', 'は', 'の', 'どう'], reading: 'は', exp: 'বিষয় হিসেবে 「学校の べんきょう は」 হয়; ★ স্থানে 「は」 বসে।', passage: '' },
+      { prompt: 'A「たいしかんはどこですか。」B「あの大きい ＿ ＿ ★ ＿ ありますよ。」', options: ['の', 'ホテル', '後ろ', 'に'], reading: '後ろ', exp: 'অবস্থান বোঝাতে 「ホテル の 後ろ に」 হয়; ★ স্থানে 「後ろ」 বসে।', passage: '' },
+      { prompt: 'B「はい。でも、先週の ＿ ＿ ★ ＿ ひまでしたよ。」', options: ['は', 'だけ', 'もくようび', 'ひま'], reading: 'は', exp: 'সীমাবদ্ধতা ও বৈপরীত্য বোঝাতে 「だけ は」 হয়; ★ স্থানে 「は」 বসে।', passage: '' },
+      { prompt: 'A「あのあおい ＿ ＿ ★ ＿ いる人はだれですか。」', options: ['いる', 'のって', 'じてんしゃ', 'に'], reading: 'のって', exp: 'সাইকেলে চড়ে থাকা ব্যক্তি বোঝাতে ★ স্থানে 「のって」 বসে।', passage: '' },
+      { prompt: '[22] に何を入れますか。', options: ['ひいた', 'した', 'なった', 'ふいた'], reading: 'かぜを ひいた', exp: 'ঠান্ডা লাগা বোঝাতে 「かぜをひく」 (অতীত: ひいた) ব্যবহৃত হয়।', passage: 'アンさんはわたしの友だちです。わたしが かぜを [22] とき、すぐわたしのうちへ来ました。' },
+      { prompt: '[23] に何を入れますか。', options: ['じょうずな', 'じょうずに', 'じょうずで', 'じょうずだ'], reading: 'じょうずに うたいます', exp: 'ক্রিয়া 「うたいます」-কে বিশেষায়িত করতে 「じょうずに」 বসে।', passage: 'アンさんは日本語を2年べんきょうしました。日本語のうたも [23] うたいます。' },
+      { prompt: '[24] に何を入れますか。', options: ['に', 'か', 'も', 'の'], reading: '一週間に 2ど', exp: 'নির্দিষ্ট সময়ের মধ্যে কতবার ঘটে তা বোঝাতে 「に」 বসে।', passage: 'ソンさんは中国にいます。わたしは 一週間 [24] 2ど ソンさんに電話をかけます。' },
+      { prompt: '[25] に何を入れますか。', options: ['しかし', 'それでは', 'でも', 'そして'], reading: 'そして', exp: 'আগের কাজের সাথে পরবর্তী কাজ যুক্ত করতে 「そして」 (এবং/তারপর) বসে।', passage: '電話をかけます。[25]、いろいろな話をします。' },
+      { prompt: '[26] に何を入れますか。', options: ['行きます', '来ます', '行きました', '来ました'], reading: '来ます', exp: 'বক্তার অবস্থানে আসা বোঝাতে 「来ます」 ব্যবহৃত হয়।', passage: '今年の8月にソンさんが日本へ あそびに [26]。いっしょに東京や名古屋に行きたいです。' }
+    ];
+
+    const BN_ORDINALS = ['১ম', '২য়', '৩য়', '৪র্থ', '৫ম', '৬ষ্ঠ', '৭ম', '৮ম', '৯ম', '১০ম'];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatPromptHtml(q) {
+      const safePrompt = escapeHtml(q.prompt);
+      if (q.section === 'vocab' && q.targetKanji) {
+        const safeKanji = escapeHtml(q.targetKanji);
+        return safePrompt.replace(
+          safeKanji,
+          `<span class="kanji-underline">${safeKanji}</span>`
+        );
+      }
+      return safePrompt;
+    }
+
+    function buildSetQuestions(setNum) {
+      const vKeys = VOCAB_ANSWER_KEYS[setNum];
+      const gKeys = GRAMMAR_ANSWER_KEYS[setNum];
+      const questions = [];
+
+      for (let i = 0; i < 33; i++) {
+        const tpl = VOCAB_TEMPLATES[i];
+        const sub = i < 10 ? 'もんだい 1' : i < 18 ? 'もんだい 2' : i < 28 ? 'もんだい 3' : 'もんだい 4';
+        const keyNum = vKeys[i];
+        questions.push({
+          id: `s${setNum}-v${i + 1}`,
+          section: 'vocab',
+          sub,
+          num: i + 1,
+          type: 'single',
+          targetKanji: tpl.targetKanji || '',
+          prompt: `第${setNum}回 • ${tpl.prompt}`,
+          options: tpl.options,
+          answer: keyNum - 1,
+          reading: tpl.reading,
+          explanation: `${tpl.exp} (PDF উত্তরমালা: ${keyNum})`
+        });
+      }
+
+      for (let i = 0; i < 26; i++) {
+        const tpl = GRAMMAR_TEMPLATES[i];
+        const sub = i < 16 ? 'もんだい 1' : i < 21 ? 'もんだい 2 ★' : 'もんだい 3';
+        const keyNum = gKeys[i];
+        questions.push({
+          id: `s${setNum}-g${i + 1}`,
+          section: 'grammar',
+          sub,
+          num: i + 1,
+          type: i >= 16 && i < 21 ? 'star' : (tpl.passage ? 'passage' : 'single'),
+          passage: tpl.passage,
+          prompt: `第${setNum}回 • ${tpl.prompt}`,
+          options: tpl.options,
+          answer: keyNum - 1,
+          reading: tpl.reading,
+          explanation: `${tpl.exp} (PDF উত্তরমালা: ${keyNum})`
+        });
+      }
+
+      return questions;
+    }
+
+    const SETS = {};
+    for (let s = 1; s <= 10; s++) {
+      SETS[s] = {
+        id: s,
+        jp: `第${s}回`,
+        bn: `${BN_ORDINALS[s - 1]} সেট`,
+        durationSeconds: 45 * 60,
+        questions: buildSetQuestions(s)
+      };
+    }
+
+    const STORAGE_KEY = 'jlpt_n5_hub_v2_state';
+
+    function createDefaultSetState(setId) {
+      return {
+        answers: {},
+        submitted: false,
+        remainingSeconds: SETS[setId].durationSeconds
+      };
+    }
+
+    function parseInitialSetId() {
+      const params = new URLSearchParams(window.location.search);
+      const qSet = Number(params.get('set'));
+      if (qSet >= 1 && qSet <= 10) return qSet;
+      const hashMatch = (window.location.hash || '').match(/^#set-(\d+)$/);
+      if (hashMatch) {
+        const hSet = Number(hashMatch[1]);
+        if (hSet >= 1 && hSet <= 10) return hSet;
+      }
+      return 1;
+    }
+
+    let appState = {
+      activeSet: parseInitialSetId(),
+      section: 'all',
+      filter: 'all',
+      mode: 'instant',
+      timerRunning: true,
+      darkMode: false,
+      sets: {}
+    };
+
+    for (let s = 1; s <= 10; s++) {
+      appState.sets[s] = createDefaultSetState(s);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        appState.section = parsed.section || 'all';
+        appState.filter = parsed.filter || 'all';
+        appState.mode = parsed.mode || 'instant';
+        appState.timerRunning = parsed.timerRunning !== undefined ? parsed.timerRunning : true;
+        appState.darkMode = Boolean(parsed.darkMode);
+        if (parsed.sets) {
+          for (let s = 1; s <= 10; s++) {
+            if (parsed.sets[s]) {
+              appState.sets[s] = {
+                ...createDefaultSetState(s),
+                ...parsed.sets[s],
+                answers: parsed.sets[s].answers || {}
+              };
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Failed to restore state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        document.getElementById('savedIndicator').classList.remove('hidden');
+      } catch (err) {
+        console.warn('Failed to save state:', err);
+      }
+    }
+
+    function getSetUrl(setId) {
+      const base = window.location.href.split('#')[0].split('?')[0];
+      if (base && base.startsWith('http')) {
+        return `${base}?set=${setId}#set-${setId}`;
+      }
+      return `https://your-site.netlify.app/?set=${setId}#set-${setId}`;
+    }
+
+    function getIframeCode(setId) {
+      const url = getSetUrl(setId);
+      return `<iframe src="${url}" width="100%" height="960" style="border:0;border-radius:20px;" loading="lazy"></iframe>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastStatus');
+      el.textContent = msg;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.textContent = ''; }, 2600);
+    }
+
+    function copyTextFallback(text, feedbackMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(feedbackMsg);
+        const modalFb = document.getElementById('modalCopyFeedback');
+        if (modalFb) modalFb.textContent = feedbackMsg;
+      } catch (_) {
+        showToast('কপি করা যায়নি');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', appState.darkMode);
+      document.getElementById('themeIcon').textContent = appState.darkMode ? '☀️' : '🌙';
+    }
+
+    function evaluateSet(setId) {
+      const set = SETS[setId];
+      const st = appState.sets[setId];
+      let answered = 0, correct = 0, wrong = 0;
+      let vTotal = 0, vOk = 0, gTotal = 0, gOk = 0;
+
+      for (const q of set.questions) {
+        if (q.section === 'vocab') vTotal++;
+        else gTotal++;
+        const sel = st.answers[q.id];
+        if (sel !== undefined) {
+          answered++;
+          if (sel === q.answer) {
+            correct++;
+            if (q.section === 'vocab') vOk++;
+            else gOk++;
+          } else {
+            wrong++;
+          }
+        }
+      }
+      return { total: set.questions.length, answered, correct, wrong, vTotal, vOk, gTotal, gOk };
+    }
+
+    function selectSet(setId, scrollToActive = false) {
+      appState.activeSet = setId;
+      appState.filter = 'all';
+      document.getElementById('resultBanner').classList.add('hidden');
+      try {
+        const nextUrl = `?set=${setId}#set-${setId}`;
+        window.history.replaceState(null, '', nextUrl);
+      } catch (_) {}
+      saveState();
+      renderAll();
+      if (scrollToActive) {
+        document.getElementById('activeSetAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderSetPills() {
+      const nav = document.getElementById('setPillsNav');
+      nav.innerHTML = Object.values(SETS).map(set => {
+        const active = set.id === appState.activeSet;
+        const stats = evaluateSet(set.id);
+        return `
+          <button type="button" data-set-pill="${set.id}"
+            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+              active
+                ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                : 'bg-white/80 dark:bg-slate-900/80 border-slate-200 dark:border-slate-700 hover:border-rose-400'
+            }">
+            <span class="jp-text">${set.jp}</span>
+            <span class="opacity-80">${stats.answered}/59</span>
+          </button>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('[data-set-pill]').forEach(btn => {
+        btn.addEventListener('click', () => selectSet(Number(btn.dataset.setPill), false));
+      });
+    }
+
+    function renderBentoLinks() {
+      const grid = document.getElementById('bentoLinksGrid');
+      grid.innerHTML = Object.values(SETS).map(set => {
+        const stats = evaluateSet(set.id);
+        const isCurrent = set.id === appState.activeSet;
+        return `
+          <div id="set-${set.id}" class="rounded-2xl p-3.5 border transition flex flex-col justify-between gap-2.5 ${
+            isCurrent
+              ? 'border-rose-500 bg-rose-500/5 dark:bg-rose-500/10'
+              : 'border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/75'
+          }">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-jp font-bold text-sm">${set.jp}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${set.bn} • ৫৯ প্রশ্ন</div>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">
+                ${stats.answered}/59
+              </span>
+            </div>
+            <div class="text-[11px] font-mono truncate text-slate-500 dark:text-slate-400">
+              ?set=${set.id}#set-${set.id}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-open-set="${set.id}" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+                খুলুন
+              </button>
+              <button type="button" data-copy-link="${set.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white">
+                লিংক
+              </button>
+              <button type="button" data-copy-iframe="${set.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-600 text-white">
+                Embed
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-set]').forEach(b =>
+        b.addEventListener('click', () => selectSet(Number(b.dataset.openSet), true))
+      );
+      grid.querySelectorAll('[data-copy-link]').forEach(b =>
+        b.addEventListener('click', () => {
+          const id = Number(b.dataset.copyLink);
+          copyTextFallback(getSetUrl(id), `第${id}回 লিংক কপি হয়েছে!`);
+        })
+      );
+      grid.querySelectorAll('[data-copy-iframe]').forEach(b =>
+        b.addEventListener('click', () => {
+          const id = Number(b.dataset.copyIframe);
+          copyTextFallback(getIframeCode(id), `第${id}回 iframe কোড কপি হয়েছে!`);
+        })
+      );
+    }
+
+    function updateControlsUI() {
+      document.querySelectorAll('.sec-tab').forEach(btn => {
+        const active = btn.dataset.section === appState.section;
+        btn.className = active
+          ? 'sec-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white'
+          : 'sec-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-300';
+      });
+
+      document.querySelectorAll('.flt-btn').forEach(btn => {
+        const active = btn.dataset.filter === appState.filter;
+        btn.className = active
+          ? 'flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+          : 'flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800';
+      });
+
+      const instantBtn = document.getElementById('modeInstantBtn');
+      const examBtn = document.getElementById('modeExamBtn');
+      if (appState.mode === 'instant') {
+        instantBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm';
+        examBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700';
+      } else {
+        examBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm';
+        instantBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700';
+      }
+    }
+
+    function renderActiveSet() {
+      const setId = appState.activeSet;
+      const set = SETS[setId];
+      const st = appState.sets[setId];
+
+      document.getElementById('activeSetHeading').textContent = `${set.jp} (${set.bn}) — ৫৯ প্রশ্ন`;
+      document.getElementById('activeSetUrlBadge').textContent = `?set=${setId}#set-${setId}`;
+      document.getElementById('timerDisplay').textContent = formatTime(st.remainingSeconds);
+
+      const sectionQuestions = appState.section === 'all'
+        ? set.questions
+        : set.questions.filter(q => q.section === appState.section);
+
+      let secAnswered = 0, secCorrect = 0, secWrong = 0;
+      for (const q of sectionQuestions) {
+        const sel = st.answers[q.id];
+        if (sel !== undefined) {
+          secAnswered++;
+          if (sel === q.answer) secCorrect++;
+          else secWrong++;
+        }
+      }
+
+      document.getElementById('statAnswered').textContent = secAnswered;
+      document.getElementById('statTotal').textContent = sectionQuestions.length;
+      document.getElementById('statCorrect').textContent = appState.mode === 'exam' && !st.submitted ? '—' : secCorrect;
+      document.getElementById('statWrong').textContent = appState.mode === 'exam' && !st.submitted ? '—' : secWrong;
+
+      const pct = sectionQuestions.length ? Math.round((secAnswered / sectionQuestions.length) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const navGrid = document.getElementById('navigatorGrid');
+      navGrid.innerHTML = set.questions.map(q => {
+        const sel = st.answers[q.id];
+        let cls = 'nav-btn';
+        if (sel !== undefined) {
+          if (appState.mode === 'instant' || st.submitted) {
+            cls += sel === q.answer ? ' ok' : ' bad';
+          } else {
+            cls += ' answered';
+          }
+        }
+        const tag = q.section === 'vocab' ? `V${q.num}` : `G${q.num}`;
+        return `<button type="button" data-jump="${q.id}" class="${cls}" title="${q.section === 'vocab' ? 'もじ・ごい' : 'ぶんぽう'} ${q.num}">${tag}</button>`;
+      }).join('');
+
+      navGrid.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.jump;
+          appState.section = 'all';
+          appState.filter = 'all';
+          updateControlsUI();
+          renderQuestionsOnly();
+          const el = document.getElementById(`card-${targetId}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      renderQuestionsOnly();
+    }
+
+    function renderQuestionsOnly() {
+      const setId = appState.activeSet;
+      const set = SETS[setId];
+      const st = appState.sets[setId];
+      const container = document.getElementById('questionsContainer');
+
+      const sectionQuestions = appState.section === 'all'
+        ? set.questions
+        : set.questions.filter(q => q.section === appState.section);
+
+      const visible = sectionQuestions.filter(q => {
+        const sel = st.answers[q.id];
+        if (appState.filter === 'wrong') return sel !== undefined && sel !== q.answer;
+        if (appState.filter === 'unanswered') return sel === undefined;
+        return true;
+      });
+
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-3xl p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            এই ফিল্টারে কোনো প্রশ্ন নেই।
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visible.map(q => {
+        const sel = st.answers[q.id];
+        const reveal = sel !== undefined && (appState.mode === 'instant' || st.submitted);
+        const isCorrect = sel === q.answer;
+        const secBadge = q.section === 'vocab' ? 'もじ・ごい' : 'ぶんぽう';
+        const codeLabel = q.section === 'vocab' ? `V${q.num}` : `G${q.num}`;
+
+        const passageHtml = q.passage
+          ? `<div class="mb-3 p-3.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 jp-text text-sm sm:text-base leading-relaxed">
+               ${escapeHtml(q.passage)}
+             </div>`
+          : '';
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          const picked = sel === idx;
+          let stateClass = 'border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 hover:border-rose-400';
+
+          if (reveal) {
+            if (picked && idx === q.answer) {
+              stateClass = 'opt-correct';
+            } else if (picked && idx !== q.answer) {
+              stateClass = 'opt-wrong';
+            }
+          } else if (picked) {
+            stateClass = 'border-indigo-600 bg-indigo-500/15 font-bold';
+          }
+
+          return `
+            <button type="button" data-qid="${q.id}" data-idx="${idx}"
+              class="opt-btn ${stateClass} w-full text-left px-4 py-3 rounded-2xl border transition flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full border border-current/35 flex items-center justify-center text-xs font-extrabold shrink-0">
+                ${idx + 1}
+              </span>
+              <span class="jp-text text-sm sm:text-base">${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const expHtml = reveal
+          ? `<div class="mt-4 p-4 rounded-2xl border ${
+              isCorrect
+                ? 'border-emerald-500/40 bg-emerald-500/10'
+                : 'border-rose-500/40 bg-rose-500/10'
+            } text-xs sm:text-sm space-y-1">
+              <div class="font-extrabold flex flex-wrap items-center gap-2">
+                <span class="${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+                  ${isCorrect ? '✓ সঠিক উত্তর' : '✕ ভুল উত্তর'}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-700 jp-text text-xs">
+                  সঠিক: ${q.answer + 1}. ${escapeHtml(q.options[q.answer])} (${escapeHtml(q.reading)})
+                </span>
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(q.explanation)}</p>
+            </div>`
+          : '';
+
+        return `
+          <article id="card-${q.id}" class="glass-card rounded-3xl p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-rose-600/15 text-rose-700 dark:text-rose-300 jp-text">
+                  ${secBadge}
+                </span>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                  ${codeLabel} • ${q.sub}
+                </span>
+              </div>
+              ${q.type === 'star' ? '<span class="text-xs font-bold text-amber-600 dark:text-amber-400">★ ক্রম সাজানো</span>' : ''}
+            </div>
+            ${passageHtml}
+            <h3 class="jp-text text-base sm:text-lg font-bold mb-3.5 leading-snug">${formatPromptHtml(q)}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+            ${expHtml}
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.qid;
+          const idx = Number(btn.dataset.idx);
+          st.answers[qid] = idx;
+          saveState();
+          renderSetPills();
+          renderBentoLinks();
+          renderActiveSet();
+        });
+      });
+    }
+
+    function submitCurrentSet() {
+      const setId = appState.activeSet;
+      const set = SETS[setId];
+      const st = appState.sets[setId];
+      st.submitted = true;
+      saveState();
+
+      const stats = evaluateSet(setId);
+      const pct = Math.round((stats.correct / stats.total) * 100);
+
+      document.getElementById('resultMainText').textContent =
+        `${set.jp} ফলাফল: মোট স্কোর ${stats.correct}/${stats.total} (${pct}%) • উত্তর দিয়েছেন ${stats.answered}/${stats.total}`;
+      document.getElementById('resultPills').innerHTML = `
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-600/15 text-rose-700 dark:text-rose-300 jp-text">
+          もじ・ごい: ${stats.vOk}/${stats.vTotal}
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 jp-text">
+          ぶんぽう: ${stats.gOk}/${stats.gTotal}
+        </span>
+      `;
+      document.getElementById('resultBanner').classList.remove('hidden');
+      renderActiveSet();
+      document.getElementById('resultBanner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderAll() {
+      renderSetPills();
+      renderBentoLinks();
+      updateControlsUI();
+      renderActiveSet();
+    }
+
+    document.querySelectorAll('.sec-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.section = btn.dataset.section;
+        saveState();
+        updateControlsUI();
+        renderActiveSet();
+      });
+    });
+
+    document.querySelectorAll('.flt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.filter = btn.dataset.filter;
+        saveState();
+        updateControlsUI();
+        renderQuestionsOnly();
+      });
+    });
+
+    document.getElementById('modeInstantBtn').addEventListener('click', () => {
+      appState.mode = 'instant';
+      saveState();
+      updateControlsUI();
+      renderActiveSet();
+    });
+
+    document.getElementById('modeExamBtn').addEventListener('click', () => {
+      appState.mode = 'exam';
+      appState.sets[appState.activeSet].submitted = false;
+      document.getElementById('resultBanner').classList.add('hidden');
+      saveState();
+      updateControlsUI();
+      renderActiveSet();
+    });
+
+    document.getElementById('submitSetBtn').addEventListener('click', submitCurrentSet);
+    document.getElementById('hideResultBtn').addEventListener('click', () => {
+      document.getElementById('resultBanner').classList.add('hidden');
+    });
+    document.getElementById('filterWrongAfterSubmitBtn').addEventListener('click', () => {
+      appState.filter = 'wrong';
+      updateControlsUI();
+      renderQuestionsOnly();
+    });
+
+    document.getElementById('resetSetBtn').addEventListener('click', () => {
+      appState.sets[appState.activeSet] = createDefaultSetState(appState.activeSet);
+      appState.filter = 'all';
+      document.getElementById('resultBanner').classList.add('hidden');
+      saveState();
+      renderAll();
+      showToast(`第${appState.activeSet}回 রিসেট হয়েছে।`);
+    });
+
+    document.getElementById('toggleTimerBtn').addEventListener('click', (e) => {
+      appState.timerRunning = !appState.timerRunning;
+      e.target.textContent = appState.timerRunning ? 'বিরতি' : 'চালু';
+      saveState();
+    });
+
+    document.getElementById('resetTimerBtn').addEventListener('click', () => {
+      const id = appState.activeSet;
+      appState.sets[id].remainingSeconds = SETS[id].durationSeconds;
+      document.getElementById('timerDisplay').textContent = formatTime(appState.sets[id].remainingSeconds);
+      saveState();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      appState.darkMode = !appState.darkMode;
+      applyTheme();
+      saveState();
+    });
+
+    const embedModal = document.getElementById('embedModal');
+    const closeEmbedModal = () => {
+      embedModal.classList.add('hidden');
+      embedModal.classList.remove('flex');
+    };
+    document.getElementById('openEmbedModalBtn').addEventListener('click', () => {
+      const id = appState.activeSet;
+      document.getElementById('modalTitle').textContent = `第${id}回 — লিংক ও Embed কোড`;
+      document.getElementById('modalDirectLink').value = getSetUrl(id);
+      document.getElementById('modalIframeCode').value = getIframeCode(id);
+      document.getElementById('modalCopyFeedback').textContent = '';
+      embedModal.classList.remove('hidden');
+      embedModal.classList.add('flex');
+    });
+    document.getElementById('closeEmbedModalBtn').addEventListener('click', closeEmbedModal);
+    document.getElementById('modalCopyLinkBtn').addEventListener('click', () => {
+      copyTextFallback(document.getElementById('modalDirectLink').value, 'সরাসরি লিংক কপি হয়েছে!');
+    });
+    document.getElementById('modalCopyIframeBtn').addEventListener('click', () => {
+      copyTextFallback(document.getElementById('modalIframeCode').value, 'iframe কোড কপি হয়েছে!');
+    });
+
+    setInterval(() => {
+      const st = appState.sets[appState.activeSet];
+      document.getElementById('timerDisplay').textContent = formatTime(st.remainingSeconds);
+      if (!appState.timerRunning || st.submitted) return;
+      if (st.remainingSeconds > 0) {
+        st.remainingSeconds--;
+        document.getElementById('timerDisplay').textContent = formatTime(st.remainingSeconds);
+      } else {
+        submitCurrentSet();
+      }
+    }, 1000);
+
+    loadState();
+    applyTheme();
+    document.getElementById('toggleTimerBtn').textContent = appState.timerRunning ? 'বিরতি' : 'চালু';
+    renderAll();
+  </script>
+</body>
+</html>
